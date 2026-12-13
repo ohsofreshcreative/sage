@@ -6,12 +6,12 @@ import path from 'path'
 
 export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  const wpOrigin = env.WP_HOME || 'http://alusteel.local'
+  const wpOrigin = env.WP_HOME || 'http://sage.local'
 
   return {
     server: {
-      host: 'alusteel.local',
-      port: 6011,
+      host: 'sage.local',
+      port: 6660,
       strictPort: true,
       cors: true,
       proxy: {
@@ -22,13 +22,13 @@ export default defineConfig(({ command, mode }) => {
       },
       hmr: {
         protocol: 'ws',
-        host: 'alusteel.local',
-        port: 6011,
+        host: 'sage.local',
+        port: 6660,
       },
     },
 
     base: command === 'build'
-      ? '/wp-content/themes/alusteel/public/build/'
+      ? '/wp-content/themes/sage/public/build/'
       : '/build/',
 
     plugins: [
